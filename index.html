@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodHub - Online Food Ordering</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --primary: #ff4d2d;
+    --secondary: #ff7043;
+    --dark: #222;
+    --light: #f7f7f7;
+    --white: #fff;
+    --gray: #777;
+    --border: #e5e5e5;
+    --green: #20a464;
+}
+
+body {
+    background: #f5f5f5;
+    color: var(--dark);
+}
+
+/* ================= HEADER ================= */
+
+header {
+    background: white;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.logo span {
+    color: #222;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+nav button:hover {
+    color: var(--primary);
+}
+
+.cart-btn {
+    background: var(--primary) !important;
+    color: white !important;
+    padding: 11px 18px;
+    border-radius: 25px;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    background: linear-gradient(120deg, #ff4d2d, #ff8a65);
+    color: white;
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 28px;
+}
+
+.search-box {
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    background: white;
+    border-radius: 35px;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 17px 22px;
+    font-size: 16px;
+}
+
+.search-box button {
+    border: none;
+    background: #222;
+    color: white;
+    padding: 0 25px;
+    cursor: pointer;
+}
+
+/* ================= CATEGORIES ================= */
+
+.categories {
+    display: flex;
+    gap: 12px;
+    padding: 25px 7%;
+    overflow-x: auto;
+}
+
+.category {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.category:hover,
+.category.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* ================= RESTAURANTS ================= */
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.section-title {
+    margin: 15px 0 25px;
+    font-size: 28px;
+}
+
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding-bottom: 50px;
+}
+
+.restaurant-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,.08);
+    cursor: pointer;
+    transition: .25s;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-5px);
+}
+
+.restaurant-image {
+    height: 175px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.restaurant-info {
+    padding: 17px;
+}
+
+.restaurant-info h3 {
+    margin-bottom: 7px;
+}
+
+.rating {
+    color: #f5a623;
+    font-weight: bold;
+}
+
+.restaurant-meta {
+    color: var(--gray);
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.view-menu {
+    margin-top: 13px;
+    width: 100%;
+    padding: 10px;
+    background: var(--primary);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ================= MODAL ================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 2000;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 850px;
+    margin: 60px auto;
+    border-radius: 15px;
+    padding: 25px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 22px;
+    top: 17px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* ================= MENU ================= */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+    gap: 18px;
+}
+
+.menu-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.menu-item img {
+    width: 100px;
+    height: 90px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.menu-details {
+    flex: 1;
+}
+
+.menu-details h3 {
+    margin-bottom: 5px;
+}
+
+.menu-details p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.price {
+    font-weight: bold;
+}
+
+.add-btn {
+    margin-top: 8px;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: white;
+    padding: 7px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ================= CART ================= */
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.qty-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.qty-controls button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.qty-controls button:first-child {
+    background: #eee;
+}
+
+.qty-controls button:last-child {
+    background: var(--primary);
+    color: white;
+}
+
+.summary {
+    margin-top: 25px;
+    border-top: 2px solid #eee;
+    padding-top: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.total {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: var(--green);
+    border: none;
+    color: white;
+    padding: 15px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ================= CHECKOUT ================= */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.payment-method {
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.payment-method.active {
+    border: 2px solid var(--primary);
+    background: #fff4f1;
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+/* ================= TRACKING ================= */
+
+.tracking {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.order-number {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.progress {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 45px 10px;
+}
+
+.progress::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 5%;
+    right: 5%;
+    height: 4px;
+    background: #ddd;
+    z-index: 0;
+}
+
+.step {
+    position: relative;
+    z-index: 1;
+    width: 25%;
+}
+
+.step-circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #ddd;
+    margin: auto;
+    line-height: 35px;
+    color: white;
+    font-weight: bold;
+}
+
+.step.active .step-circle {
+    background: var(--green);
+}
+
+.step p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* ================= EMPTY ================= */
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    color: #777;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #222;
+    color: white;
+    padding: 40px 7%;
+    margin-top: 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 30px;
+}
+
+footer h3 {
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+/* ================= TOAST ================= */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #222;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    display: none;
+    z-index: 5000;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:700px) {
+
+    header {
+        padding: 0 4%;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    nav button:not(.cart-btn) {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero {
+        padding: 45px 5%;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .progress {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        Food<span>Hub</span>
+    </div>
+
+    <nav>
+        <button onclick="showRestaurants()">Home</button>
+        <button onclick="openOrders()">Orders</button>
+        <button onclick="openCart()" class="cart-btn">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+    </nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <h1>Delicious food, delivered fast 🍔</h1>
+
+    <p>
+        Discover the best restaurants and order your favourite meals.
+    </p>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search restaurants or dishes..."
+            onkeyup="searchRestaurants()"
+        >
+
+        <button onclick="searchRestaurants()">
+            Search
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+
+<div class="categories">
+
+    <div class="category active" onclick="filterCategory('All',this)">
+        All
+    </div>
+
+    <div class="category" onclick="filterCategory('Pizza',this)">
+        🍕 Pizza
+    </div>
+
+    <div class="category" onclick="filterCategory('Burger',this)">
+        🍔 Burgers
+    </div>
+
+    <div class="category" onclick="filterCategory('Indian',this)">
+        🍛 Indian
+    </div>
+
+    <div class="category" onclick="filterCategory('Chinese',this)">
+        🍜 Chinese
+    </div>
+
+    <div class="category" onclick="filterCategory('Dessert',this)">
+        🍰 Desserts
+    </div>
+
+</div>
+
+<!-- ================= RESTAURANTS ================= -->
+
+<main class="container">
+
+    <h2 class="section-title">
+        Popular Restaurants
+    </h2>
+
+    <div class="restaurant-grid" id="restaurantGrid"></div>
+
+</main>
+
+<!-- ================= RESTAURANT MENU MODAL ================= -->
+
+<div class="modal" id="menuModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('menuModal')">
+            ×
+        </span>
+
+        <h2 class="modal-title" id="menuTitle">
+            Restaurant Menu
+        </h2>
+
+        <div class="menu-grid" id="menuGrid"></div>
+
+    </div>
+
+</div>
+
+<!-- ================= CART MODAL ================= -->
+
+<div class="modal" id="cartModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('cartModal')">
+            ×
+        </span>
+
+        <h2 class="modal-title">
+            Your Cart 🛒
+        </h2>
+
+        <div id="cartItems"></div>
+
+        <div id="cartSummary"></div>
+
+    </div>
+
+</div>
+
+<!-- ================= CHECKOUT MODAL ================= -->
+
+<div class="modal" id="checkoutModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('checkoutModal')">
+            ×
+        </span>
+
+        <h2 class="modal-title">
+            Checkout
+        </h2>
+
+        <div class="form-group">
+
+            <label>
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your name"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Phone Number
+            </label>
+
+            <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Enter phone number"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Delivery Address
+            </label>
+
+            <input
+                type="text"
+                id="customerAddress"
+                placeholder="House no, street, city"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Payment Method
+            </label>
+
+            <div class="payment-methods">
+
+                <div
+                    class="payment-method active"
+                    onclick="selectPayment('UPI',this)"
+                >
+                    📱 UPI
+                </div>
+
+                <div
+                    class="payment-method"
+                    onclick="selectPayment('Card',this)"
+                >
+                    💳 Card
+                </div>
+
+                <div
+                    class="payment-method"
+                    onclick="selectPayment('COD',this)"
+                >
+                    💵 Cash
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="pay-btn" onclick="placeOrder()">
+            Pay & Place Order
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= TRACKING MODAL ================= -->
+
+<div class="modal" id="trackingModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('trackingModal')">
+            ×
+        </span>
+
+        <h2 class="modal-title">
+            Track Your Order
+        </h2>
+
+        <div class="tracking">
+
+            <div class="order-number" id="trackingOrderNumber">
+                Order #FH0000
+            </div>
+
+            <div class="progress">
+
+                <div class="step active" id="step1">
+                    <div class="step-circle">✓</div>
+                    <p>Confirmed</p>
+                </div>
+
+                <div class="step" id="step2">
+                    <div class="step-circle">2</div>
+                    <p>Preparing</p>
+                </div>
+
+                <div class="step" id="step3">
+                    <div class="step-circle">3</div>
+                    <p>On the way</p>
+                </div>
+
+                <div class="step" id="step4">
+                    <div class="step-circle">4</div>
+                    <p>Delivered</p>
+                </div>
+
+            </div>
+
+            <h3 id="trackingMessage">
+                Your order has been confirmed.
+            </h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= ORDERS MODAL ================= -->
+
+<div class="modal" id="ordersModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('ordersModal')">
+            ×
+        </span>
+
+        <h2 class="modal-title">
+            My Orders
+        </h2>
+
+        <div id="ordersList"></div>
+
+    </div>
+
+</div>
+
+<!-- ================= TOAST ================= -->
+
+<div class="toast" id="toast"></div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>FoodHub</h3>
+            <p>
+                Your favourite food delivered directly to your doorstep.
+            </p>
+        </div>
+
+        <div>
+            <h3>Services</h3>
+            <p>Online Food Ordering</p>
+            <p>Restaurant Management</p>
+            <p>Food Delivery</p>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <p>Help Center</p>
+            <p>Contact Us</p>
+            <p>Terms & Conditions</p>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* =========================================================
+   RESTAURANT DATA
+========================================================= */
+
+const restaurants = [
+
+    {
+        id: 1,
+        name: "La Pino's Pizza",
+        category: "Pizza",
+        rating: 4.6,
+        time: "25-30 min",
+        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80",
+
+        menu: [
+
+            {
+                id: 101,
+                name: "Margherita Pizza",
+                description: "Classic tomato, mozzarella and basil.",
+                price: 249,
+                image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80"
+            },
+
+            {
+                id: 102,
+                name: "Farmhouse Pizza",
+                description: "Loaded with fresh vegetables and cheese.",
+                price: 349,
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80"
+            },
+
+            {
+                id: 103,
+                name: "Chicken Pepperoni",
+                description: "Spicy chicken pepperoni with mozzarella.",
+                price: 399,
+                image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=500&q=80"
+            }
+
+        ]
+    },
+
+    {
+        id: 2,
+        name: "Burger King",
+        category: "Burger",
+        rating: 4.4,
+        time: "20-25 min",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
+
+        menu: [
+
+            {
+                id: 201,
+                name: "Classic Burger",
+                description: "Juicy patty with fresh vegetables.",
+                price: 179,
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80"
+            },
+
+            {
+                id: 202,
+                name: "Cheese Burger",
+                description: "Classic burger with melted cheese.",
+                price: 219,
+                image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=500&q=80"
+            },
+
+            {
+                id: 203,
+                name: "Chicken Burger",
+                description: "Crispy chicken patty with special sauce.",
+                price: 249,
+                image: "https://images.unsplash.com/photo-1615297928064-24977384d0da?auto=format&fit=crop&w=500&q=80"
+            }
+
+        ]
+    },
+
+    {
+        id: 3,
+        name: "Spice Garden",
+        category: "Indian",
+        rating: 4.7,
+        time: "30-35 min",
+        image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80",
+
+        menu: [
+
+            {
+                id: 301,
+                name: "Butter Chicken",
+                description: "Creamy tomato-based chicken curry.",
+                price: 329,
+                image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=500&q=80"
+            },
+
+            {
+                id: 302,
+                name: "Paneer Butter Masala",
+                description: "Soft paneer cooked in rich tomato gravy.",
+                price: 279,
+                image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=80"
+            },
+
+            {
+                id: 303,
+                name: "Biryani",
+                description: "Aromatic basmati rice with Indian spices.",
+                price: 299,
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d51a?auto=format&fit=crop&w=500&q=80"
+            }
+
+        ]
+    },
+
+    {
+        id: 4,
+        name: "Dragon Wok",
+        category: "Chinese",
+        rating: 4.5,
+        time: "25-30 min",
+        image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80",
+
+        menu: [
+
+            {
+                id: 401,
+                name: "Veg Noodles",
+                description: "Stir-fried noodles with fresh vegetables.",
+                price: 199,
+                image: "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=500&q=80"
+            },
+
+            {
+                id: 402,
+                name: "Schezwan Rice",
+                description: "Spicy fried rice with Schezwan sauce.",
+                price: 219,
+                image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=500&q=80"
+            },
+
+            {
+                id: 403,
+                name: "Manchurian",
+                description: "Crispy vegetable balls in spicy sauce.",
+                price: 229,
+                image: "https://images.unsplash.com/photo-1625398407796-82650a8c4cfa?auto=format&fit=crop&w=500&q=80"
+            }
+
+        ]
+    },
+
+    {
+        id: 5,
+        name: "Sweet Treats",
+        category: "Dessert",
+        rating: 4.8,
+        time: "15-20 min",
+        image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=80",
+
+        menu: [
+
+            {
+                id: 501,
+                name: "Chocolate Cake",
+                description: "Rich chocolate cake with creamy frosting.",
+                price: 159,
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80"
+            },
+
+            {
+                id: 502,
+                name: "Ice Cream",
+                description: "Creamy vanilla ice cream.",
+                price: 99,
+                image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80"
+            },
+
+            {
+                id: 503,
+                name: "Donuts",
+                description: "Fresh glazed donuts.",
+                price: 129,
+                image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80"
+            }
+
+        ]
+    }
+
+];
+
+
+/* =========================================================
+   APPLICATION STATE
+========================================================= */
+
+let cart = JSON.parse(localStorage.getItem("foodhub_cart")) || [];
+
+let orders = JSON.parse(localStorage.getItem("foodhub_orders")) || [];
+
+let selectedPayment = "UPI";
+
+let currentOrder = null;
+
+
+/* =========================================================
+   DISPLAY RESTAURANTS
+========================================================= */
+
+function renderRestaurants(list = restaurants) {
+
+    const grid = document.getElementById("restaurantGrid");
+
+    if (!list.length) {
+
+        grid.innerHTML = `
+            <div class="empty">
+                <h3>No restaurants found</h3>
+                <p>Try another search.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    grid.innerHTML = list.map(r => `
+
+        <div class="restaurant-card">
+
+            <img
+                class="restaurant-image"
+                src="${r.image}"
+                alt="${r.name}"
+            >
+
+            <div class="restaurant-info">
+
+                <h3>${r.name}</h3>
+
+                <div class="rating">
+                    ⭐ ${r.rating}
+                </div>
+
+                <div class="restaurant-meta">
+                    ${r.category} • ${r.time}
+                </div>
+
+                <button
+                    class="view-menu"
+                    onclick="openMenu(${r.id})"
+                >
+                    View Menu
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+
+/* =========================================================
+   OPEN RESTAURANT MENU
+========================================================= */
+
+function openMenu(restaurantId) {
+
+    const restaurant =
+        restaurants.find(r => r.id === restaurantId);
+
+    if (!restaurant) return;
+
+    document.getElementById("menuTitle").innerText =
+        restaurant.name + " - Menu";
+
+    document.getElementById("menuGrid").innerHTML =
+        restaurant.menu.map(item => `
+
+        <div class="menu-item">
+
+            <img
+                src="${item.image}"
+                alt="${item.name}"
+            >
+
+            <div class="menu-details">
+
+                <h3>${item.name}</h3>
+
+                <p>${item.description}</p>
+
+                <div class="price">
+                    ₹${item.price}
+                </div>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart(${restaurant.id},${item.id})"
+                >
+                    + Add
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+    document.getElementById("menuModal").style.display = "block";
+}
+
+
+/* =========================================================
+   ADD TO CART
+========================================================= */
+
+function addToCart(restaurantId, itemId) {
+
+    const restaurant =
+        restaurants.find(r => r.id === restaurantId);
+
+    const item =
+        restaurant.menu.find(i => i.id === itemId);
+
+    const existing =
+        cart.find(c => c.id === itemId);
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+            id: item.id,
+            restaurantId: restaurant.id,
+            restaurant: restaurant.name,
+            name: item.name,
+            price: item.price,
+            quantity: 1
+        });
+
+    }
+
+    saveCart();
+
+    showToast(item.name + " added to cart");
+
+}
+
+
+/* =========================================================
+   SAVE CART
+========================================================= */
+
+function saveCart() {
+
+    localStorage.setItem(
+        "foodhub_cart",
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+
+}
+
+
+/* =========================================================
+   CART COUNT
+========================================================= */
+
+function updateCartCount() {
+
+    const count =
+        cart.reduce((total,item) =>
+            total + item.quantity,0);
+
+    document.getElementById("cartCount").innerText = count;
+
+}
+
+
+/* =========================================================
+   OPEN CART
+========================================================= */
+
+function openCart() {
+
+    renderCart();
+
+    document.getElementById("cartModal").style.display =
+        "block";
+
+}
+
+
+/* =========================================================
+   RENDER CART
+========================================================= */
+
+function renderCart() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    const summary =
+        document.getElementById("cartSummary");
+
+    if (!cart.length) {
+
+        container.innerHTML = `
+            <div class="empty">
+                <h3>Your cart is empty 🛒</h3>
+                <p>Add some delicious food!</p>
+            </div>
+        `;
+
+        summary.innerHTML = "";
+
+        return;
+    }
+
+    container.innerHTML =
+        cart.map(item => `
+
+        <div class="cart-item">
+
+            <div class="cart-item-info">
+
+                <strong>
+                    ${item.name}
+                </strong>
+
+                <p>
+                    ${item.restaurant}
+                </p>
+
+                <p>
+                    ₹${item.price} × ${item.quantity}
+                </p>
+
+            </div>
+
+            <div class="qty-controls">
+
+                <button
+                    onclick="changeQuantity(${item.id},-1)"
+                >
+                    −
+                </button>
+
+                <strong>
+                    ${item.quantity}
+                </strong>
+
+                <button
+                    onclick="changeQuantity(${item.id},1)"
+                >
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+
+    const subtotal =
+        cart.reduce(
+            (sum,item) =>
+            sum + item.price * item.quantity,
+            0
+        );
+
+    const deliveryFee =
+        subtotal >= 499 ? 0 : 40;
+
+    const tax =
+        Math.round(subtotal * .05);
+
+    const total =
+        subtotal + deliveryFee + tax;
+
+
+    summary.innerHTML = `
+
+        <div class="summary">
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹${subtotal}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Fee</span>
+                <span>
+                    ${deliveryFee === 0 ? "FREE" : "₹" + deliveryFee}
+                </span>
+            </div>
+
+            <div class="summary-row">
+                <span>Tax (5%)</span>
+                <span>₹${tax}</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <span>₹${total}</span>
+            </div>
+
+            <button
+                class="checkout-btn"
+                onclick="openCheckout()"
+            >
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   CHANGE QUANTITY
+========================================================= */
+
+function changeQuantity(id, amount) {
+
+    const item =
+        cart.find(i => i.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+
+        cart =
+            cart.filter(i => i.id !== id);
+
+    }
+
+    saveCart();
+
+    renderCart();
+
+}
+
+
+/* =========================================================
+   CHECKOUT
+========================================================= */
+
+function openCheckout() {
+
+    if (!cart.length) {
+
+        showToast("Your cart is empty");
+
+        return;
+    }
+
+    closeModal("cartModal");
+
+    document.getElementById("checkoutModal").style.display =
+        "block";
+
+}
+
+
+/* =========================================================
+   PAYMENT METHOD
+========================================================= */
+
+function selectPayment(method, element) {
+
+    selectedPayment = method;
+
+    document
+        .querySelectorAll(".payment-method")
+        .forEach(el => el.classList.remove("active"));
+
+    element.classList.add("active");
+
+}
+
+
+/* =========================================================
+   PLACE ORDER
+========================================================= */
+
+function placeOrder() {
+
+    const name =
+        document.getElementById("customerName").value.trim();
+
+    const phone =
+        document.getElementById("customerPhone").value.trim();
+
+    const address =
+        document.getElementById("customerAddress").value.trim();
+
+
+    if (!name || !phone || !address) {
+
+        showToast("Please complete all delivery details");
+
+        return;
+    }
+
+
+    const subtotal =
+        cart.reduce(
+            (sum,item) =>
+            sum + item.price * item.quantity,
+            0
+        );
+
+    const deliveryFee =
+        subtotal >= 499 ? 0 : 40;
+
+    const tax =
+        Math.round(subtotal * .05);
+
+    const total =
+        subtotal + deliveryFee + tax;
+
+
+    const orderNumber =
+        "FH" + Date.now().toString().slice(-6);
+
+
+    currentOrder = {
+
+        id: orderNumber,
+
+        name: name,
+
+        phone: phone,
+
+        address: address,
+
+        payment: selectedPayment,
+
+        items: [...cart],
+
+        subtotal: subtotal,
+
+        deliveryFee: deliveryFee,
+
+        tax: tax,
+
+        total: total,
+
+        status: 1,
+
+        date: new Date().toLocaleString()
+
+    };
+
+
+    orders.unshift(currentOrder);
+
+    localStorage.setItem(
+        "foodhub_orders",
+        JSON.stringify(orders)
+    );
+
+
+    cart = [];
+
+    saveCart();
+
+    closeModal("checkoutModal");
+
+
+    document.getElementById(
+        "trackingOrderNumber"
+    ).innerText =
+        "Order #" + orderNumber;
+
+
+    document.getElementById(
+        "trackingMessage"
+    ).innerText =
+        "Your order has been confirmed.";
+
+
+    resetTracking();
+
+    document.getElementById(
+        "trackingModal"
+    ).style.display = "block";
+
+
+    showToast(
+        "Payment successful! Order placed."
+    );
+
+
+    simulateDelivery(orderNumber);
+
+}
+
+
+/* =========================================================
+   TRACKING
+========================================================= */
+
+function resetTracking() {
+
+    for(let i=1;i<=4;i++) {
+
+        document
+            .getElementById("step"+i)
+            .classList.remove("active");
+
+    }
+
+    document
+        .getElementById("step1")
+        .classList.add("active");
+
+}
+
+
+function updateTracking(step, message) {
+
+    for(let i=1;i<=4;i++) {
+
+        if(i <= step) {
+
+            document
+                .getElementById("step"+i)
+                .classList.add("active");
+
+        }
+
+    }
+
+    document.getElementById(
+        "trackingMessage"
+    ).innerText = message;
+
+}
+
+
+function simulateDelivery(orderId) {
+
+    setTimeout(() => {
+
+        updateTracking(
+            2,
+            "The restaurant is preparing your food."
+        );
+
+        updateOrderStatus(orderId,2);
+
+    },5000);
+
+
+    setTimeout(() => {
+
+        updateTracking(
+            3,
+            "Your delivery partner is on the way."
+        );
+
+        updateOrderStatus(orderId,3);
+
+    },10000);
+
+
+    setTimeout(() => {
+
+        updateTracking(
+            4,
+            "Your order has been delivered! Enjoy your meal 🎉"
+        );
+
+        updateOrderStatus(orderId,4);
+
+    },15000);
+
+}
+
+
+function updateOrderStatus(id,status) {
+
+    const order =
+        orders.find(o => o.id === id);
+
+    if(order) {
+
+        order.status = status;
+
+        localStorage.setItem(
+            "foodhub_orders",
+            JSON.stringify(orders)
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   ORDER HISTORY
+========================================================= */
+
+function openOrders() {
+
+    const modal =
+        document.getElementById("ordersModal");
+
+    const list =
+        document.getElementById("ordersList");
+
+
+    if (!orders.length) {
+
+        list.innerHTML = `
+            <div class="empty">
+                <h3>No orders yet</h3>
+                <p>Your previous orders will appear here.</p>
+            </div>
+        `;
+
+    } else {
+
+        list.innerHTML =
+            orders.map(order => `
+
+            <div class="cart-item">
+
+                <div>
+
+                    <strong>
+                        Order #${order.id}
+                    </strong>
+
+                    <p>
+                        ${order.date}
+                    </p>
+
+                    <p>
+                        ${order.items.length} item(s)
+                    </p>
+
+                    <p>
+                        Total: ₹${order.total}
+                    </p>
+
+                    <p>
+                        Payment: ${order.payment}
+                    </p>
+
+                </div>
+
+                <button
+                    class="add-btn"
+                    onclick="trackPreviousOrder('${order.id}')"
+                >
+                    Track
+                </button>
+
+            </div>
+
+        `).join("");
+
+    }
+
+    modal.style.display = "block";
+
+}
+
+
+function trackPreviousOrder(id) {
+
+    const order =
+        orders.find(o => o.id === id);
+
+    if (!order) return;
+
+    closeModal("ordersModal");
+
+    document.getElementById(
+        "trackingOrderNumber"
+    ).innerText =
+        "Order #" + order.id;
+
+    resetTracking();
+
+    let message =
+        "Your order has been confirmed.";
+
+    if(order.status === 2) {
+
+        updateTracking(
+            2,
+            "The restaurant is preparing your food."
+        );
+
+    } else if(order.status === 3) {
+
+        updateTracking(
+            3,
+            "Your delivery partner is on the way."
+        );
+
+    } else if(order.status === 4) {
+
+        updateTracking(
+            4,
+            "Your order has been delivered! 🎉"
+        );
+
+    } else {
+
+        updateTracking(1,message);
+
+    }
+
+    document.getElementById(
+        "trackingModal"
+    ).style.display = "block";
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+function searchRestaurants() {
+
+    const query =
+        document.getElementById(
+            "searchInput"
+        ).value.toLowerCase();
+
+
+    const filtered =
+        restaurants.filter(r => {
+
+            const restaurantMatch =
+                r.name.toLowerCase().includes(query) ||
+                r.category.toLowerCase().includes(query);
+
+            const foodMatch =
+                r.menu.some(item =>
+                    item.name.toLowerCase().includes(query)
+                );
+
+            return restaurantMatch || foodMatch;
+
+        });
+
+
+    renderRestaurants(filtered);
+
+}
+
+
+/* =========================================================
+   CATEGORY FILTER
+========================================================= */
+
+function filterCategory(category, element) {
+
+    document
+        .querySelectorAll(".category")
+        .forEach(c =>
+            c.classList.remove("active")
+        );
+
+    element.classList.add("active");
+
+
+    if(category === "All") {
+
+        renderRestaurants();
+
+        return;
+
+    }
+
+
+    const filtered =
+        restaurants.filter(
+            r => r.category === category
+        );
+
+    renderRestaurants(filtered);
+
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+function showRestaurants() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   MODALS
+========================================================= */
+
+function closeModal(id) {
+
+    document.getElementById(id).style.display =
+        "none";
+
+}
+
+
+window.onclick = function(event) {
+
+    document
+        .querySelectorAll(".modal")
+        .forEach(modal => {
+
+            if(event.target === modal) {
+
+                modal.style.display = "none";
+
+            }
+
+        });
+
+};
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.innerText = message;
+
+    toast.style.display = "block";
+
+    setTimeout(() => {
+
+        toast.style.display = "none";
+
+    },2500);
+
+}
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+renderRestaurants();
+
+updateCartCount();
+
+</script>
+
+</body>
+</html>
